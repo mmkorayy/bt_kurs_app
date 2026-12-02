@@ -13,15 +13,15 @@ Success: inside Docker, `flutter test` passes and an Android APK builds; the Tod
 ## Decisions (Koray's)
 
 - **Flutter**, not Kotlin + Compose (Koray chose it after hearing that Kotlin would mirror the teacher's code more directly). Flutter and Dart are new tools for the repo; Koray approved them.
-- The app lives in **`android/`** at the repo root, like the teacher's.
+- The app lives in **`mobile/`** at the repo root (next to `frontend/` and `backend/`). The teacher uses `android/`, but a Flutter project has its own `android/` (and later `ios/`) inside, so `mobile/` avoids `android/android/` and says what the folder is.
 - The look is **Bookpal's own web look** (option J), not a new mobile look like the teacher's pastel/3D one.
 - The same three steps as the teacher, in that order, with the design system shown in a Claude Artifact first and approved by Koray before it is coded (the teacher did the same).
 
 ## Goals
 
 1. **Dev environment in Docker.** Mirror the teacher: `.devcontainer/` at the repo root with a `Dockerfile`, `docker-compose.yml` (service `android`, repo mounted, a named volume for the Flutter/Gradle/pub caches, one spare host port published for the web preview) and `devcontainer.json`. The image has the Flutter SDK and the Android SDK (platform + build tools) so it can run `flutter test`, `flutter build apk --debug` and `flutter build web`. Commands run as `docker compose exec android flutter ...` from `.devcontainer/`.
-2. **Design system** in `android/lib/design_system/`: tokens taken from `frontend/src/styles/tokens.css` (same hex values, same names where possible), a `ThemeData` built from them, and the components the Today screen needs: primary button (terracotta pill), secondary/ghost button, status chip (scheduled / completed / cancelled, plus a "soon" state), next-appointment card, appointment row, day strip, floating toolbar. A gallery screen shows them all (the teacher had one for checking).
-3. **Today screen** in `android/lib/today/` with sample data, behaving like the teacher's:
+2. **Design system** in `mobile/lib/design_system/`: tokens taken from `frontend/src/styles/tokens.css` (same hex values, same names where possible), a `ThemeData` built from them, and the components the Today screen needs: primary button (terracotta pill), secondary/ghost button, status chip (scheduled / completed / cancelled, plus a "soon" state), next-appointment card, appointment row, day strip, floating toolbar. A gallery screen shows them all (the teacher had one for checking).
+3. **Today screen** in `mobile/lib/today/` with sample data, behaving like the teacher's:
    - header "Bugün" + long Turkish date, a Monday-first week strip with a dot on days that have appointments; tapping a day selects it ("Seçili gün" title);
    - "Sıradaki" card: the earliest scheduled appointment of the selected day, remaining time ("25 dk kaldı", "1 sa 30 dk kaldı", "Şimdi"; another day shows the date), highlighted at 15 minutes or less; flow "Seansı başlat" → "Seans sürüyor" → "Tamamla" (marks it completed, the card moves to the next);
    - "Günün kalanı": the other appointments of that day sorted by start time, each with the client's initial, `14:00–15:00` time range and status chip; the "soon" chip shows when a scheduled one starts within 60 minutes;
@@ -50,7 +50,6 @@ Success: inside Docker, `flutter test` passes and an Android APK builds; the Tod
 - Dates as local `DateTime`/`YYYY-MM-DD`; never shift days through UTC.
 - Status names follow the API (`scheduled`, `completed`, `cancelled`) so a later backend connection maps directly; labels "Planlandı", "Tamamlandı", "İptal", and "Yaklaşıyor" for the soon state.
 - Work on branch `feat/android-flutter`, commit after each plan task, one PR at the end that Koray merges. Update README's "Kullanılan teknolojiler" and run commands (Flutter, Docker).
-- A Flutter project has its own `android/` subfolder, so the Android platform files end up in `android/android/`. Accepted.
 
 ## Approaches considered
 
