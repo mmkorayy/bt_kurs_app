@@ -44,7 +44,10 @@ class AppointmentRow extends StatelessWidget {
               ],
             ),
           ),
-          StatusChip(status: status),
+          // Büyük yazı boyutunda etiket küçülür; adın alanını yemez.
+          Flexible(
+            child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: StatusChip(status: status)),
+          ),
         ],
       ),
     );

@@ -77,6 +77,22 @@ void main() {
     expect(find.text('Mert Demir'), findsOneWidget);
   });
 
+  testWidgets('whole screen at 360 wide with text scale 2.0 does not overflow', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: buildBookpalTheme(),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(2.0)),
+        child: child!,
+      ),
+      home: TodayScreen(clock: () => DateTime(2026, 12, 2, 22, 30)),
+    ));
+    expect(find.text('Tamamlandı'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('toolbar buttons that are not built yet do nothing', (tester) async {
     await pumpScreen(tester, sample);
     for (final l in ['Hafta', 'Danışanlar', '+ Randevu']) {
