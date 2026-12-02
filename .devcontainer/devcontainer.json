@@ -1,0 +1,13 @@
+{
+  "name": "Bookpal Mobile",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "android",
+  "workspaceFolder": "/workspaces/bookpal",
+  "remoteUser": "vscode",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": ["Dart-Code.flutter"]
+    }
+  }
+}
