@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'design_system/theme.dart';
+import 'today/today_screen.dart';
+
 void main() {
   runApp(const BookpalApp());
 }
@@ -9,9 +12,11 @@ class BookpalApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Bookpal',
-      home: Scaffold(body: Center(child: Text('Bookpal'))),
+      debugShowCheckedModeBanner: false,
+      theme: buildBookpalTheme(),
+      home: const TodayScreen(),
     );
   }
 }
