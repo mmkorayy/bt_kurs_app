@@ -24,11 +24,44 @@ node --env-file-if-exists=.env --import tsx src/server.ts
 
 Durdurmak için terminalde `Ctrl+C`. Sunucu kodu değişince Ctrl+C ile durdurup 2. adımı tekrar çalıştır.
 
+### Mobil uygulama (`mobile/`)
+
+Flutter bilgisayara kurulmaz, Docker içinde çalışır. Deponun ana klasöründe:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml up -d --build
+```
+
+Testler:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml exec android flutter test
+```
+
+Tarayıcıda açmak için (sonra http://localhost:3126):
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml exec android flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
+```
+
+Android dosyası (APK, `mobile/build/app/outputs/flutter-apk/` altında çıkar):
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml exec android flutter build apk --debug
+```
+
+Kapatmak için:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml down
+```
+
 ## Kullanılan teknolojiler
 
-- **Diller:** TypeScript (ön yüz ve backend), SQL (veritabanı tabloları), CSS ve HTML.
+- **Diller:** TypeScript (ön yüz ve backend), Dart (mobil), SQL (veritabanı tabloları), CSS ve HTML.
 - **Ön yüz (`frontend/`):** React 19 (ekranlar), Vite (derleme), react-router (sayfalar arası geçiş), Vitest + Testing Library (testler), düz CSS.
 - **Backend (`backend/`):** Node.js 24 ve Express 5 (web sunucusu), `pg` (PostgreSQL ile konuşur, düz SQL, ORM yok), Swagger UI (`/docs` API belgeleri), Node'un kendi test aracı + tsx (testler).
+- **Mobil (`mobile/`):** Flutter 3.50 ve Dart (tek kodla Android ve web), Docker içinde (Android SDK, JDK 17).
 - **Veritabanı:** Neon (ücretsiz bulut PostgreSQL). `DATABASE_URL` boşsa veriler bellekte tutulur.
 - **Yayın:** Render (ücretsiz web servisi, geçici test sitesi). GitHub'daki `main` dalından derlenir.
 - **Araçlar:** Git ve GitHub, Claude Code (superpowers eklentisi).

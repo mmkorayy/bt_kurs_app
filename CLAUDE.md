@@ -57,6 +57,14 @@ Spec: `docs/superpowers/specs/2026-11-01-bookpal-backend-design.md`. Plan: `docs
 - A new route needs an entry in `api-contract/openapi.yaml` and in `ROUTES` in `contract.test.ts`; that test fails when they disagree.
 - Build backend code test-first (failing test, then code).
 
+## Mobile (`mobile/`)
+
+Spec `docs/superpowers/specs/2026-12-02-bookpal-mobile-design.md`, plan `docs/superpowers/plans/2026-12-02-bookpal-mobile.md`. Flutter app (package `bookpal_mobile`) mirroring the teacher's lesson 10 Android app, in Bookpal's own look; sample data only, no backend yet.
+
+- Nothing Flutter/Android is installed on the host: everything runs in Docker (`.devcontainer/`, service `android`, Flutter 3.50.0 pinned with its sha256, JDK 17, Android platform 36). From the repo root, `DC="docker compose -f .devcontainer/docker-compose.yml"`: `$DC up -d --build`, then `$DC exec android flutter test` (one file: `flutter test test/<path>_test.dart`), `flutter analyze`, `flutter build apk --debug`, `flutter build web`. Web preview: `$DC exec -d android flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080`, open http://localhost:3126; stop it with `$DC restart android`. First APK build takes about 5 minutes (Gradle downloads, kept in volumes).
+- The container runs as UID 1000 so files in the mounted repo stay owned by Koray. `mobile/` must exist before `up` (Docker would create the `working_dir` as root).
+- Flutter and Dart were approved by Koray (02.12). Material comes from the official `material_ui` package (Flutter 3.50 moved it out of the SDK; import `package:material_ui/material_ui.dart`); `flutter_lints` is the template's lint set. Any other package needs Koray's OK.
+
 ## Rules
 
 - File names, folder names, CSS classes and `id`s are English ASCII. Visible text is Turkish.

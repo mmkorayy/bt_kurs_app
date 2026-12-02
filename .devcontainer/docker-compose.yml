@@ -1,0 +1,23 @@
+services:
+  android:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bookpal-android-dev
+    working_dir: /workspaces/bookpal/mobile
+    command: sleep infinity
+    ports:
+      # Flutter web önizlemesi: container 8080 -> http://localhost:3126
+      - "3126:8080"
+    volumes:
+      # Kod host'ta kalır, container'a bağlanır.
+      - ..:/workspaces/bookpal:cached
+      # İndirilen paketler container silinse de kalır.
+      - bookpal-pub-cache:/home/vscode/.pub-cache
+      - bookpal-gradle-cache:/home/vscode/.gradle
+    environment:
+      GRADLE_OPTS: "-Dorg.gradle.daemon=false -Xmx2g"
+
+volumes:
+  bookpal-pub-cache:
+  bookpal-gradle-cache:
